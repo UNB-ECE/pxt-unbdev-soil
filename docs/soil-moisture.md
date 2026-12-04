@@ -54,14 +54,14 @@ Open the **UNBdev.board Soil Moisture** category and place the create block in
   a variable called **soilSensor**.
 * **moisture (%)** — 0 % (dry) to 100 % (wet), between the two calibration
   readings.
-* **soil reading** — the raw averaged reading, 0 to 1023. Wetter soil reads
+* **raw reading** — the raw averaged reading, 0 to 1023. Wetter soil reads
   lower.
-* **is dry** — `true` when the moisture is below the dry threshold.
-* **on becomes dry/moist** — runs code when the soil changes state.
-* **calibrate dry … wet …** — the raw readings in air and in water.
-* **set dry threshold to … %** — the moisture percentage below which the soil
+* **is soilSensor dry?** — `true` when the moisture is below the dry threshold.
+* **on soilSensor drying out / getting wet** — runs code when the soil changes state.
+* **set dry and wet readings** — the raw readings in air and in water.
+* **count soilSensor as dry below … % moisture** — the moisture percentage below which the soil
   counts as dry.
-* **average … samples per reading** (advanced) — how many samples each
+* **set soilSensor smoothing to … readings** (advanced) — how many samples each
   reading averages.
 
 A plant monitor that shows a sad face when the soil dries out:
@@ -101,7 +101,7 @@ board. Calibrate every probe:
 2. Note the number with the probe in **air**: that is **dry**.
 3. Put the probe in a glass of **water up to the white line** and note the
    number: that is **wet**. It should be lower than dry.
-4. Put both numbers in **calibrate dry … wet …** in **on start**.
+4. Put both numbers in **set dry and wet readings** in **on start**.
 
 Readings outside the calibration are clamped, so **moisture** is always 0 to
 100. Calibration readings outside 0 to 1023, or a dry reading equal to the
@@ -118,11 +118,11 @@ Dry soil becomes **moist** again only when the moisture reaches **5 %
 above** the threshold. That gap stops a reading that sits on the threshold
 from firing the events over and over.
 
-MakeCode sets up the **on becomes** events after **on start**, so the create
+MakeCode sets up the **on soilSensor …** events after **on start**, so the create
 block in **on start** has made the sensor before the events use it. The first
-**on becomes** block starts a background check every 500 ms. The sensor
+**on soilSensor …** block starts a background check every 500 ms. The sensor
 starts as **moist**, so a probe that is already in dry soil (or in air) fires
-the **dry** event once when the program starts.
+the **drying out** event once when the program starts.
 
 ## Example: plant watering alarm
 
@@ -155,7 +155,7 @@ basic.forever(function () {
 |---|---|
 | Reading near 0 all the time | **AOUT** is on the terminal chosen in the create block, and **VCC** is on **3.3V**. |
 | Reading barely changes between air and water | The probe may have an NE555 chip that needs more than 3.3V; see *If the reading does not change*. |
-| Moisture goes down when you water | The dry and wet numbers in **calibrate** are swapped. |
+| Moisture goes down when you water | The dry and wet numbers in **set dry and wet readings** are swapped. |
 | Reading jumps around | Increase the samples per reading, keep music off **P0**, and check the cable. |
 | Always dry in damp soil | Lower the dry threshold, or calibrate with your own numbers. |
 

@@ -1,4 +1,4 @@
-# Calibrate
+# Set dry and wet readings
 
 Set the raw readings in air (0 %) and in water (100 %).
 
@@ -8,9 +8,9 @@ UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).calibrate(800, 400)
 
 ## Parameters
 
-* **dry**: the **soil reading** with the probe in **air**, 0 to 1023.
+* **dry**: the **raw reading** with the probe in **air**, 0 to 1023.
   Default **800**.
-* **wet**: the **soil reading** with the probe in a glass of **water up to
+* **wet**: the **raw reading** with the probe in a glass of **water up to
   the white line**, 0 to 1023. Default **400**.
 
 ## Usage notes
@@ -18,7 +18,7 @@ UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).calibrate(800, 400)
 Every probe is a little different, and the defaults have not been measured
 on the board, so calibrate each probe:
 
-1. Show **soil reading** on the screen or in the Data Viewer.
+1. Show **raw reading** on the screen or in the Data Viewer.
 2. Probe in **air**: write down the number. That is **dry**.
 3. Probe in **water up to the white line**: write down the number. That is
    **wet**. It should be **lower** than dry.
@@ -42,7 +42,7 @@ basic.forever(function () {
 
 ## See also
 
-**soil reading**, **moisture**, **set dry threshold**
+**raw reading**, **moisture**, **count soilSensor as dry below … % moisture**
 
 ```package
 unbdev-soil=github:UNB-ECE/pxt-unbdev-soil

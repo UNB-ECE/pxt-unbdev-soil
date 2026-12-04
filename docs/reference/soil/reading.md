@@ -1,4 +1,4 @@
-# Soil reading
+# Raw reading
 
 Read the raw value from the soil moisture sensor.
 
@@ -13,10 +13,10 @@ UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).reading()
 
 ## Usage notes
 
-Use this block to find your probe's numbers for **calibrate**: note the
+Use this block to find your probe's numbers for **set dry and wet readings**: note the
 reading in **air** (dry) and in a glass of **water up to the white line**
 (wet). Every reading also updates the dry/moist state, so it can fire the
-**on soilSensor becomes dry/moist** events.
+**on soilSensor drying out / getting wet** events.
 
 | You see | It means |
 |---|---|
@@ -35,7 +35,7 @@ basic.forever(function () {
 
 ## See also
 
-**moisture**, **calibrate**, **average … samples per reading**
+**moisture**, **set dry and wet readings**, **set soilSensor smoothing to … readings**
 
 ```package
 unbdev-soil=github:UNB-ECE/pxt-unbdev-soil

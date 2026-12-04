@@ -49,7 +49,7 @@ basic.forever(function () {
 
 ## See also
 
-**moisture**, **soil reading**, **calibrate**, **set dry threshold**
+**moisture**, **raw reading**, **set dry and wet readings**, **count soilSensor as dry below … % moisture**
 
 ```package
 unbdev-soil=github:UNB-ECE/pxt-unbdev-soil

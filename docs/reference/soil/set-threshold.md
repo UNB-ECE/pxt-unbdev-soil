@@ -1,4 +1,4 @@
-# Set dry threshold
+# Count as dry below
 
 Set the moisture percentage below which the soil counts as dry.
 
@@ -14,7 +14,7 @@ UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).setThreshold(30)
 ## Usage notes
 
 The threshold is a **percentage**, the same number **moisture** shows. It
-controls **is dry** and the **on soilSensor becomes dry/moist** events.
+controls **is soilSensor dry?** and the **on soilSensor drying out / getting wet** events.
 
 | What happens | Change |
 |---|---|
@@ -35,7 +35,7 @@ soilSensor.onSoilState(UNBdevSoil.SoilState.Dry, function () {
 
 ## See also
 
-**is dry**, **on soilSensor becomes dry/moist**, **moisture**
+**is soilSensor dry?**, **on soilSensor drying out / getting wet**, **moisture**
 
 ```package
 unbdev-soil=github:UNB-ECE/pxt-unbdev-soil

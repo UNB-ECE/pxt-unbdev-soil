@@ -1,4 +1,4 @@
-# Samples per reading
+# Set smoothing
 
 Set how many analog samples each soil reading averages.
 
@@ -30,7 +30,7 @@ basic.forever(function () {
 
 ## See also
 
-**soil reading**
+**raw reading**
 
 ```package
 unbdev-soil=github:UNB-ECE/pxt-unbdev-soil

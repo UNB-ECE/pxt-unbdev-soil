@@ -27,12 +27,12 @@ After import, the **UNBdev.board Soil Moisture** category provides:
 * **UNBdev.board soil moisture sensor on P0/P1/P2** — create an instance and
   a variable called **soilSensor**.
 * **moisture (%)** — 0 % in air to 100 % in water.
-* **soil reading** — the raw averaged reading, 0 to 1023 (wetter reads lower).
-* **is dry** — `true` below the dry threshold.
-* **on becomes dry/moist** — run code when the soil changes state.
-* **calibrate dry … wet …** and **set dry threshold to … %** — tune the
+* **raw reading** — the raw averaged reading, 0 to 1023 (wetter reads lower).
+* **is soilSensor dry?** — `true` below the dry threshold.
+* **on soilSensor drying out / getting wet** — run code when the soil changes state.
+* **set dry and wet readings** and **count soilSensor as dry below … % moisture** — tune the
   sensor.
-* **average … samples per reading** (advanced) — smoothing.
+* **set soilSensor smoothing to … readings** (advanced) — smoothing.
 
 A typical program:
 

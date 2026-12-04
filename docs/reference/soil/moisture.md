@@ -19,7 +19,7 @@ number goes **up** with water:
 moisture % = (dry - reading) × 100 / (dry - wet)
 ```
 
-where **dry** and **wet** are the **calibrate** readings (800 and 400 by
+where **dry** and **wet** are the readings from **set dry and wet readings** (800 and 400 by
 default). The result is clamped to 0 to 100. Damp potting soil usually reads
 around 40 to 70 %.
 
@@ -35,7 +35,7 @@ basic.forever(function () {
 
 ## See also
 
-**soil reading**, **calibrate**, **is dry**
+**raw reading**, **set dry and wet readings**, **is soilSensor dry?**
 
 ```package
 unbdev-soil=github:UNB-ECE/pxt-unbdev-soil

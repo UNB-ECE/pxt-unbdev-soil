@@ -15,7 +15,7 @@
  */
 //% color=#6D4C41 icon="" block="UNBdev.board Soil Moisture"
 //% weight=350
-//% groups='["Read", "Events", "Calibrate"]'
+//% groups='["Read", "Events", "Setup"]'
 namespace UNBdevSoil {
     /** UNBdev.board pins that can read an analog voltage. */
     export enum Terminal {
@@ -29,9 +29,9 @@ namespace UNBdevSoil {
 
     /** Whether the soil is reported as dry or moist. */
     export enum SoilState {
-        //% block="dry"
+        //% block="drying out"
         Dry = 0,
-        //% block="moist"
+        //% block="getting wet"
         Moist = 1
     }
 
@@ -110,7 +110,7 @@ namespace UNBdevSoil {
 
         /** Read the averaged raw sensor value, 0 to 1023. Wetter soil reads lower. */
         //% blockId=unbdev_soil_reading
-        //% block="$this soil reading"
+        //% block="$this raw reading"
         //% this.shadow=variables_get this.defl=soilSensor
         //% group="Read"
         //% weight=90
@@ -139,7 +139,7 @@ namespace UNBdevSoil {
 
         /** Check whether the soil is drier than the threshold. */
         //% blockId=unbdev_soil_is_dry
-        //% block="$this is dry"
+        //% block="is $this dry?"
         //% this.shadow=variables_get this.defl=soilSensor
         //% group="Read"
         //% weight=80
@@ -154,7 +154,7 @@ namespace UNBdevSoil {
         // start", so the handler would be registered on a sensor variable
         // that is still null.
         //% blockId=unbdev_soil_on_state
-        //% block="on $this becomes $state"
+        //% block="on $this $state"
         //% this.shadow=variables_get this.defl=soilSensor
         //% afterOnStart=true
         //% group="Events"
@@ -171,11 +171,11 @@ namespace UNBdevSoil {
 
         /** Set the raw readings in air (0 %) and in water (100 %). */
         //% blockId=unbdev_soil_calibrate
-        //% block="$this calibrate dry $dry wet $wet"
+        //% block="set $this dry reading to $dry and wet reading to $wet"
         //% this.shadow=variables_get this.defl=soilSensor
         //% dry.min=0 dry.max=1023 dry.defl=800
         //% wet.min=0 wet.max=1023 wet.defl=400
-        //% group="Calibrate"
+        //% group="Setup"
         //% weight=40
         //% help=github:unbdev-soil/docs/reference/soil/calibrate
         calibrate(dry: number, wet: number): void {
@@ -187,10 +187,10 @@ namespace UNBdevSoil {
 
         /** Set the moisture percentage below which the soil counts as dry. */
         //% blockId=unbdev_soil_set_threshold
-        //% block="$this set dry threshold to $threshold \\%"
+        //% block="count $this as dry below $threshold \\% moisture"
         //% this.shadow=variables_get this.defl=soilSensor
         //% threshold.min=0 threshold.max=100 threshold.defl=30
-        //% group="Calibrate"
+        //% group="Setup"
         //% weight=30
         //% help=github:unbdev-soil/docs/reference/soil/set-threshold
         setThreshold(threshold: number): void {
@@ -200,7 +200,7 @@ namespace UNBdevSoil {
 
         /** Set how many samples each reading averages. */
         //% blockId=unbdev_soil_set_samples
-        //% block="$this average $count samples per reading"
+        //% block="set $this smoothing to $count readings"
         //% this.shadow=variables_get this.defl=soilSensor
         //% count.min=1 count.max=20 count.defl=5
         //% advanced=true

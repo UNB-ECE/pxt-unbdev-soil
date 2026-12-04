@@ -1,4 +1,4 @@
-# Is dry
+# Is the soil dry?
 
 Check whether the soil is drier than the dry threshold.
 
@@ -35,7 +35,7 @@ basic.forever(function () {
 
 ## See also
 
-**set dry threshold**, **on soilSensor becomes dry/moist**, **moisture**
+**count soilSensor as dry below … % moisture**, **on soilSensor drying out / getting wet**, **moisture**
 
 ```package
 unbdev-soil=github:UNB-ECE/pxt-unbdev-soil
