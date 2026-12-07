@@ -126,9 +126,7 @@ the **drying out** event once when the program starts.
 
 ## Example: plant watering alarm
 
-Beep and show the moisture when the plant needs water. The buttons are not
-used, so the program works the same on the green Rev 4.1 and the black Rev
-5.2 board.
+Beep and show the moisture when the plant needs water.
 
 ```typescript
 let soilSensor = UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1)
