@@ -47,7 +47,7 @@ make sure it stays below 3.3 V.
 
 ## Blocks
 
-Open the **UNBdev.board Soil Moisture** category and place the create block in
+Open the **UNBdev.board Soil** category and place the create block in
 **on start**:
 
 * **UNBdev.board soil moisture sensor on P0/P1/P2** — creates an instance and
@@ -71,7 +71,7 @@ let soilSensor = UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1)
 soilSensor.onSoilState(UNBdevSoil.SoilState.Dry, function () {
     basic.showIcon(IconNames.Sad)
 })
-soilSensor.onSoilState(UNBdevSoil.SoilState.Moist, function () {
+soilSensor.onSoilState(UNBdevSoil.SoilState.Wet, function () {
     basic.showIcon(IconNames.Happy)
 })
 ```
@@ -83,7 +83,7 @@ soilSensor.onSoilState(UNBdevSoil.SoilState.Moist, function () {
 | Dry reading | `800` | Raw reading in air; **moisture** is 0 % here. |
 | Wet reading | `400` | Raw reading in a glass of water up to the white line; **moisture** is 100 % here. |
 | Dry threshold | `30` % | Below this moisture the soil counts as dry. |
-| Samples | `5` | Readings averaged per measurement. |
+| Smoothing | `5` | Readings averaged per measurement. |
 
 The defaults are typical values only and have **not** been measured on the
 board. Calibrate every probe:
@@ -111,17 +111,17 @@ Real soil is never as wet as a glass of water. Damp potting soil usually
 reads somewhere around 40 to 70 %, so a dry threshold of about 30 % is a
 reasonable start: water the plant, wait a few minutes, and adjust.
 
-## Dry and moist
+## Dry and wet
 
-Moist soil becomes **dry** when the moisture goes **below** the threshold.
-Dry soil becomes **moist** again only when the moisture reaches **5 %
+Wet soil becomes **dry** when the moisture goes **below** the threshold.
+Dry soil becomes **wet** again only when the moisture reaches **5 %
 above** the threshold. That gap stops a reading that sits on the threshold
 from firing the events over and over.
 
 MakeCode sets up the **on soilSensor …** events after **on start**, so the create
 block in **on start** has made the sensor before the events use it. The first
 **on soilSensor …** block starts a background check every 500 ms. The sensor
-starts as **moist**, so a probe that is already in dry soil (or in air) fires
+starts as **wet**, so a probe that is already in dry soil (or in air) fires
 the **drying out** event once when the program starts.
 
 ## Example: plant watering alarm
@@ -130,7 +130,7 @@ Beep and show the moisture when the plant needs water.
 
 ```typescript
 let soilSensor = UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1)
-soilSensor.calibrate(800, 400)
+soilSensor.setDryAndWetReadings(800, 400)
 soilSensor.setThreshold(30)
 soilSensor.onSoilState(UNBdevSoil.SoilState.Dry, function () {
     music.playTone(Note.C5, music.beat(BeatFraction.Quarter))
@@ -154,7 +154,7 @@ basic.forever(function () {
 | Reading near 0 all the time | **AOUT** is on the terminal chosen in the create block, and **VCC** is on **3.3V**. |
 | Reading barely changes between air and water | The probe may have an NE555 chip that needs more than 3.3V; see *If the reading does not change*. |
 | Moisture goes down when you water | The dry and wet numbers in **set dry and wet readings** are swapped. |
-| Reading jumps around | Increase the samples per reading, keep music off **P0**, and check the cable. |
+| Reading jumps around | Increase the smoothing, keep music off **P0**, and check the cable. |
 | Always dry in damp soil | Lower the dry threshold, or calibrate with your own numbers. |
 
 ## Provenance
@@ -164,10 +164,10 @@ wiring follows the UNB Dev Board Student Guide: the 3.3V terminal supplies up
 to 1 A and each GPIO pin 15 mA, and P0, P1 and P2 each also have a servo
 header. The extension adds:
 
-* a class whose calibration and dry/moist state belong to one sensor;
+* a class whose calibration and dry/wet state belong to one sensor;
 * a moisture percentage that rises with water although the probe's reading
   falls;
-* a dry threshold in percent with hysteresis, and dry/moist events;
+* a dry threshold in percent with hysteresis, and dry/wet events;
 * a terminal choice limited to the analog-capable UNBdev.board terminals.
 
 ## Verification status
@@ -175,14 +175,14 @@ header. The extension adds:
 The block and TypeScript APIs compile against the micro:bit MakeCode target
 (v9 and the v8 b.Board editor) with `unbdev-board` v0.3.0, which limits
 projects to micro:bit V2. `pxt test` compiles the pure routing, moisture, and
-dry/moist tests in `test.ts`, and `scripts/run-asserts.cjs` executes their
+dry/wet tests in `test.ts`, and `scripts/run-asserts.cjs` executes their
 assertions in Node; CI runs both. Physical behavior remains **pending** and
 must be recorded before this module is described as a supported sensor:
 
 * readings in air, in water, and in dry and damp soil on P0, P1, and P2;
 * whether the probe works on 3.3V, and which timer chip it uses;
 * the default calibration against at least two probes;
-* dry and moist events firing once per change;
+* dry and wet events firing once per change;
 * the board revision and micro:bit version used.
 
 Until that record exists, treat the examples as API documentation, not a

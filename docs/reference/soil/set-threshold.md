@@ -21,7 +21,7 @@ controls **is soilSensor dry?** and the **on soilSensor drying out / getting wet
 | Says dry while the soil still feels damp | **Lower** the threshold. |
 | Only says dry once the soil is bone dry | **Raise** the threshold. |
 
-Dry soil becomes moist again at **5 %** above the threshold.
+Dry soil becomes wet again at **5 %** above the threshold.
 
 ## Example
 

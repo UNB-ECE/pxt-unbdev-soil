@@ -8,13 +8,13 @@ UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).isDry()
 
 ## Returns
 
-* **true** when the soil is dry, **false** when it is moist.
+* **true** when the soil is dry, **false** when it is wet.
 
 ## Usage notes
 
-* Moist soil becomes **dry** when the **moisture** goes **below** the
+* Wet soil becomes **dry** when the **moisture** goes **below** the
   threshold (30 % by default).
-* Dry soil becomes **moist** again only at **5 % above** the threshold, so a
+* Dry soil becomes **wet** again only at **5 % above** the threshold, so a
   reading on the threshold does not flicker.
 
 This block takes a new reading each time it runs.

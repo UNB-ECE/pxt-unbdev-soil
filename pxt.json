@@ -1,6 +1,6 @@
 {
     "name": "unbdev-soil",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Capacitive soil moisture sensor blocks for UNBdev.board pin terminals",
     "license": "MIT",
     "dependencies": {
@@ -15,9 +15,9 @@
         "docs/reference/soil/reading.md",
         "docs/reference/soil/is-dry.md",
         "docs/reference/soil/on-state.md",
-        "docs/reference/soil/calibrate.md",
+        "docs/reference/soil/set-dry-and-wet-readings.md",
         "docs/reference/soil/set-threshold.md",
-        "docs/reference/soil/set-samples.md"
+        "docs/reference/soil/set-smoothing.md"
     ],
     "testFiles": [
         "test.ts"

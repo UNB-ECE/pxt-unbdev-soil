@@ -15,7 +15,7 @@ UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).reading()
 
 Use this block to find your probe's numbers for **set dry and wet readings**: note the
 reading in **air** (dry) and in a glass of **water up to the white line**
-(wet). Every reading also updates the dry/moist state, so it can fire the
+(wet). Every reading also updates the dry/wet state, so it can fire the
 **on soilSensor drying out / getting wet** events.
 
 | You see | It means |

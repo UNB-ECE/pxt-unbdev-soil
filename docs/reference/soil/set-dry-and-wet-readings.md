@@ -3,7 +3,7 @@
 Set the raw readings in air (0 %) and in water (100 %).
 
 ```sig
-UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).calibrate(800, 400)
+UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).setDryAndWetReadings(800, 400)
 ```
 
 ## Parameters
@@ -33,7 +33,7 @@ A probe that read 780 in air and 380 in water.
 
 ```blocks
 let soilSensor = UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1)
-soilSensor.calibrate(780, 380)
+soilSensor.setDryAndWetReadings(780, 380)
 basic.forever(function () {
     led.plotBarGraph(soilSensor.moisture(), 100)
     basic.pause(500)

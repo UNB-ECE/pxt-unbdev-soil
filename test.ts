@@ -1,6 +1,6 @@
 // Compile-time and pure tests for the soil moisture extension. Reading the
 // sensor requires the physical probe, so only the pin routing, moisture
-// conversion, and dry/moist decision are covered here. `pxt test` compiles
+// conversion, and dry/wet decision are covered here. `pxt test` compiles
 // this file but does not execute it; `node scripts/run-asserts.cjs` runs the
 // assertions (CI does both).
 
@@ -25,14 +25,14 @@ control.assert(UNBdevSoil.moistureFromReading(700, 300, 700) == 100, "Soil risin
 // Equal calibration readings must not divide by zero.
 control.assert(UNBdevSoil.moistureFromReading(500, 500, 500) == 0, "Soil equal calibration")
 
-// Dry/moist: dry below the threshold, moist again only at threshold + HYSTERESIS.
+// Dry/wet: dry below the threshold, wet again only at threshold + HYSTERESIS.
 const T = UNBdevSoil.DEFAULT_DRY_THRESHOLD
 const H = UNBdevSoil.HYSTERESIS
-control.assert(!UNBdevSoil.nextDryState(false, T, T), "Soil at threshold stays moist")
+control.assert(!UNBdevSoil.nextDryState(false, T, T), "Soil at threshold stays wet")
 control.assert(UNBdevSoil.nextDryState(false, T - 1, T), "Soil below threshold is dry")
 control.assert(UNBdevSoil.nextDryState(true, T, T), "Soil at threshold stays dry")
 control.assert(UNBdevSoil.nextDryState(true, T + H - 1, T), "Soil inside band stays dry")
-control.assert(!UNBdevSoil.nextDryState(true, T + H, T), "Soil at band edge is moist")
+control.assert(!UNBdevSoil.nextDryState(true, T + H, T), "Soil at band edge is wet")
 // Threshold 0 never reads dry; threshold 100 is always dry.
 control.assert(!UNBdevSoil.nextDryState(false, 0, 0), "Soil threshold 0 never dry")
 control.assert(UNBdevSoil.nextDryState(false, 99, 100), "Soil threshold 100 dry")
@@ -48,18 +48,18 @@ for (const m of noisy) {
     dry = next
 }
 control.assert(changes == 2, "Soil noisy signal changes twice")
-control.assert(!dry, "Soil noisy signal ends moist")
+control.assert(!dry, "Soil noisy signal ends wet")
 
 // Compile the public API without performing hardware I/O.
 if (false) {
     const soilSensor = UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1)
-    soilSensor.calibrate(800, 400)
+    soilSensor.setDryAndWetReadings(800, 400)
     soilSensor.setThreshold(30)
-    soilSensor.setSamples(5)
+    soilSensor.setSmoothing(5)
     soilSensor.onSoilState(UNBdevSoil.SoilState.Dry, function () {
         basic.showIcon(IconNames.Sad)
     })
-    soilSensor.onSoilState(UNBdevSoil.SoilState.Moist, function () {
+    soilSensor.onSoilState(UNBdevSoil.SoilState.Wet, function () {
         basic.showIcon(IconNames.Happy)
     })
     const raw = soilSensor.reading()

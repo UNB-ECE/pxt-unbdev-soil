@@ -13,6 +13,6 @@ pending.
 * [Raw reading](soil/reading.md)
 * [Is the soil dry?](soil/is-dry.md)
 * [On drying out or getting wet](soil/on-state.md)
-* [Set dry and wet readings](soil/calibrate.md)
+* [Set dry and wet readings](soil/set-dry-and-wet-readings.md)
 * [Count as dry below](soil/set-threshold.md)
-* [Set smoothing](soil/set-samples.md)
+* [Set smoothing](soil/set-smoothing.md)

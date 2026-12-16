@@ -13,7 +13,7 @@
  * The default calibration is a starting point only; physical behavior remains
  * pending verification against the board. See docs/soil-moisture.md.
  */
-//% color=#6D4C41 icon="" block="UNBdev.board Soil Moisture"
+//% color=#6D4C41 icon="" block="UNBdev.board Soil"
 //% weight=350
 //% groups='["Read", "Events", "Setup"]'
 namespace UNBdevSoil {
@@ -27,12 +27,12 @@ namespace UNBdevSoil {
         P2 = 2
     }
 
-    /** Whether the soil is reported as dry or moist. */
+    /** Whether the soil is reported as dry or wet. */
     export enum SoilState {
         //% block="drying out"
         Dry = 0,
         //% block="getting wet"
-        Moist = 1
+        Wet = 1
     }
 
     /** Raw reading in air (0 % moisture), a starting point before calibration. */
@@ -45,8 +45,8 @@ namespace UNBdevSoil {
     export const DEFAULT_SAMPLES = 5
     /**
      * Dry soil must rise this many percent above the threshold before it
-     * counts as moist again, so a reading that sits on the threshold does not
-     * fire the dry and moist events over and over.
+     * counts as wet again, so a reading that sits on the threshold does not
+     * fire the dry and wet events over and over.
      */
     export const HYSTERESIS = 5
 
@@ -76,8 +76,8 @@ namespace UNBdevSoil {
     }
 
     /**
-     * The dry state after a new moisture percentage. Moist soil becomes dry
-     * below the threshold; dry soil becomes moist only at threshold +
+     * The dry state after a new moisture percentage. Wet soil becomes dry
+     * below the threshold; dry soil becomes wet only at threshold +
      * HYSTERESIS or above.
      */
     //% blockHidden=true
@@ -102,7 +102,7 @@ namespace UNBdevSoil {
         private dry = false
         private polling = false
         private onDryHandler: () => void = null
-        private onMoistHandler: () => void = null
+        private onWetHandler: () => void = null
 
         constructor(terminal: Terminal) {
             this.pin = pinFor(terminal)
@@ -149,7 +149,7 @@ namespace UNBdevSoil {
             return this.dry
         }
 
-        /** Run code when the soil becomes dry or moist. */
+        /** Run code when the soil becomes dry or wet. */
         // afterOnStart: MakeCode otherwise emits event blocks before "on
         // start", so the handler would be registered on a sensor variable
         // that is still null.
@@ -164,21 +164,21 @@ namespace UNBdevSoil {
             if (state == SoilState.Dry) {
                 this.onDryHandler = handler
             } else {
-                this.onMoistHandler = handler
+                this.onWetHandler = handler
             }
             this.startPolling()
         }
 
         /** Set the raw readings in air (0 %) and in water (100 %). */
-        //% blockId=unbdev_soil_calibrate
+        //% blockId=unbdev_soil_set_dry_and_wet_readings
         //% block="set $this dry reading to $dry and wet reading to $wet"
         //% this.shadow=variables_get this.defl=soilSensor
         //% dry.min=0 dry.max=1023 dry.defl=800
         //% wet.min=0 wet.max=1023 wet.defl=400
         //% group="Setup"
         //% weight=40
-        //% help=github:unbdev-soil/docs/reference/soil/calibrate
-        calibrate(dry: number, wet: number): void {
+        //% help=github:unbdev-soil/docs/reference/soil/set-dry-and-wet-readings
+        setDryAndWetReadings(dry: number, wet: number): void {
             if (dry < 0 || dry > MAX_READING || wet < 0 || wet > MAX_READING) return
             if (dry == wet) return
             this.dryReading = dry
@@ -199,14 +199,14 @@ namespace UNBdevSoil {
         }
 
         /** Set how many samples each reading averages. */
-        //% blockId=unbdev_soil_set_samples
+        //% blockId=unbdev_soil_set_smoothing
         //% block="set $this smoothing to $count readings"
         //% this.shadow=variables_get this.defl=soilSensor
         //% count.min=1 count.max=20 count.defl=5
         //% advanced=true
         //% weight=20
-        //% help=github:unbdev-soil/docs/reference/soil/set-samples
-        setSamples(count: number): void {
+        //% help=github:unbdev-soil/docs/reference/soil/set-smoothing
+        setSmoothing(count: number): void {
             this.samples = Math.constrain(Math.round(count), 1, MAX_SAMPLES)
         }
 
@@ -217,7 +217,7 @@ namespace UNBdevSoil {
             const nowDry = nextDryState(this.dry, moisture, this.threshold)
             if (nowDry == this.dry) return
             this.dry = nowDry
-            const handler = nowDry ? this.onDryHandler : this.onMoistHandler
+            const handler = nowDry ? this.onDryHandler : this.onWetHandler
             if (handler) control.inBackground(handler)
         }
 

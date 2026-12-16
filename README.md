@@ -22,7 +22,7 @@ dialog. The package declares:
 
 ## Blocks
 
-After import, the **UNBdev.board Soil Moisture** category provides:
+After import, the **UNBdev.board Soil** category provides:
 
 * **UNBdev.board soil moisture sensor on P0/P1/P2** — create an instance and
   a variable called **soilSensor**.
@@ -76,14 +76,14 @@ npm run asserts          # run the test.ts assertions in Node
 
 ## Verification status
 
-The extension and its routing, moisture, and dry/moist tests compile with
+The extension and its routing, moisture, and dry/wet tests compile with
 `pxt test`. That only type-checks `test.ts`, so `npm run asserts` (also run in
 CI) executes its assertions in Node. Physical behavior remains pending:
 
 * readings in air, water, and dry and damp soil on P0, P1, and P2;
 * whether the probe works on 3.3V;
 * the default calibration against at least two probes;
-* dry and moist events firing once per change.
+* dry and wet events firing once per change.
 
 Treat the examples as API documentation, not a hardware validation claim.
 

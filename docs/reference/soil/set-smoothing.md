@@ -3,7 +3,7 @@
 Set how many analog samples each soil reading averages.
 
 ```sig
-UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).setSamples(5)
+UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1).setSmoothing(5)
 ```
 
 ## Parameters
@@ -21,7 +21,7 @@ so 20 samples take about 100 ms.
 
 ```blocks
 let soilSensor = UNBdevSoil.createSoilSensor(UNBdevSoil.Terminal.P1)
-soilSensor.setSamples(10)
+soilSensor.setSmoothing(10)
 basic.forever(function () {
     serial.writeValue("soil", soilSensor.reading())
     basic.pause(200)
